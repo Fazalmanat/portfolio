@@ -9,7 +9,7 @@ export const certifications = [
 // Coin carousel: contests, events, conferences and workshops (newest first).
 // metal: 'gold' | 'silver' | 'bronze'. Only `tag`, `short` and `sub` show in the hologram.
 export const achievements = [
-  { id: 'narrator', metal: 'gold', coin: '1st', tag: 'Contest', short: 'The Narrator', sub: 'SMEC Technologies · Oct 2026' },
+  { id: 'narrator', metal: 'bronze', coin: 'CT', tag: 'Contest', short: 'The Narrator', sub: 'SMEC Technologies · Oct 2026' },
   { id: 'endora', metal: 'silver', coin: '2nd', tag: 'Competition', short: 'Endora 2.0 Techno AI-Odyssey', sub: 'Game Development · 2nd place · Feb 2025' },
   { id: 'agentic', metal: 'bronze', coin: 'EV', tag: 'Event', short: 'Agentic AI Day', sub: 'Google Cloud × Hack2skill · 2025' },
   { id: 'blind', metal: 'gold', coin: '1st', tag: 'Competition', short: 'Blind Coding · ISTE', sub: '1st place · Feb 2024' },

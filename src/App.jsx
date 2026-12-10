@@ -6,7 +6,6 @@ import PistaHero from './components/PistaHero';
 import PistaAbout from './components/PistaAbout';
 import PistaSkills from './components/PistaSkills';
 import PistaExperience from './components/PistaExperience';
-import PistaEducation from './components/PistaEducation';
 import PistaProjects from './components/PistaProjects';
 import PistaCertifications from './components/PistaCertifications';
 import PistaContact from './components/PistaContact';
@@ -44,8 +43,6 @@ export default function App() {
           <Reveal><PistaSkills /></Reveal>
           <HeartbeatDivider />
           <Reveal><PistaExperience /></Reveal>
-          <HeartbeatDivider />
-          <Reveal><PistaEducation /></Reveal>
           <HeartbeatDivider />
           <Reveal><PistaAchievements /></Reveal>
           <HeartbeatDivider />

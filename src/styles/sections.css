@@ -76,45 +76,16 @@
 .ring-coin.silver .coin-face.front { background: linear-gradient(135deg, #EEF2F0, #A9B5AF); }
 .ring-coin.bronze .coin-face.front { background: linear-gradient(135deg, #E8B98A, #B87333); }
 
-/* ---- Heartbeat divider between sections (repeating) ---- */
+/* ---- Heartbeat divider between sections ---- */
 .hb { display: flex; align-items: center; max-width: 1100px; margin: 22px auto; padding: 0 24px; }
 .hb-line { flex: 1; height: 2px; transform: scaleX(0); transform-origin: left; transition: transform 0.6s linear; }
 .hb-line.l { background: linear-gradient(90deg, transparent, #7FB991); }
 .hb-line.r { background: linear-gradient(90deg, #7FB991, transparent); }
 .hb-beat { flex: 0 0 auto; overflow: visible; }
 .hb-beat path { fill: none; stroke: #2E6B42; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease-in-out 0.6s; filter: drop-shadow(0 0 3px rgba(46, 107, 66, 0.5)); }
-
-/* One 4.2s cycle: left line 0-0.6s, beat 0.6-1.5s, right line 1.5-2.1s, hold, fade, repeat */
-.hb.in { animation: hb-fade 4.2s linear infinite; }
-.hb.in .hb-line.l    { animation: hb-line-l 4.2s linear infinite; }
-.hb.in .hb-beat path { animation: hb-draw   4.2s ease-in-out infinite; }
-.hb.in .hb-line.r    { animation: hb-line-r 4.2s linear infinite; }
-
-@keyframes hb-line-l {
-  0%      { transform: scaleX(0); }
-  14.3%   { transform: scaleX(1); }
-  100%    { transform: scaleX(1); }
-}
-@keyframes hb-draw {
-  0%, 14.3% { stroke-dashoffset: 1; }
-  35.7%     { stroke-dashoffset: 0; }
-  100%      { stroke-dashoffset: 0; }
-}
-@keyframes hb-line-r {
-  0%, 35.7% { transform: scaleX(0); }
-  50%       { transform: scaleX(1); }
-  100%      { transform: scaleX(1); }
-}
-@keyframes hb-fade {
-  0%, 88% { opacity: 1; }
-  100%    { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hb.in, .hb.in .hb-line, .hb.in .hb-beat path { animation: none; }
-  .hb.in .hb-line { transform: scaleX(1); }
-  .hb.in .hb-beat path { stroke-dashoffset: 0; }
-}
+.hb.in .hb-line.l { transform: scaleX(1); }
+.hb.in .hb-line.r { transform: scaleX(1); transition-delay: 1.5s; }
+.hb.in .hb-beat path { stroke-dashoffset: 0; }
 @media (max-width: 560px) { .hb-beat { width: 150px; } }
 
 /* ---- Navbar: compact shortcuts under the menu button ---- */
@@ -123,27 +94,3 @@
 .hud-mini-btn.on { background: #12261A; color: #fff; border-color: #12261A; }
 .hud-mini-btn:not(.on):hover { background: #D6EBDC; }
 @keyframes miniIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
-
-/* ---- Education: timeline with hexagon badges ---- */
-.edu-list { list-style: none; padding: 0; position: relative; max-width: 720px; margin: 0 auto; }
-.edu-item:not(:last-child)::before { content: ''; position: absolute; left: 33px; top: 39px; height: calc(100% + 26px); border-left: 3px dashed #96C4A0; }
-.edu-item { position: relative; display: flex; align-items: flex-start; gap: 22px; margin-bottom: 26px; }
-.edu-item:last-child { margin-bottom: 0; }
-.edu-badge { position: relative; z-index: 1; flex: 0 0 68px; height: 78px; display: flex; align-items: center; justify-content: center; background: #2E6B42; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background 0.25s; }
-.edu-badge span { display: flex; align-items: center; justify-content: center; width: calc(100% - 6px); height: calc(100% - 6px); background: #fff; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font: 800 17px var(--font-heading); color: #12261A; transition: background 0.25s, color 0.25s; }
-.edu-item:hover .edu-badge span { background: #12261A; color: #fff; }
-.edu-card { flex: 1; min-width: 0; background: #fff; border: 1.5px solid #96C4A0; border-radius: 16px; padding: 16px 20px; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
-.edu-item:hover .edu-card { transform: translateY(-3px); border-color: #2E6B42; box-shadow: var(--shadow-card); }
-.edu-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.edu-period { font: 600 12px var(--font-mono); color: #2E6B42; }
-.edu-grade { font: 600 11.5px var(--font-mono); color: #12261A; background: #D6EBDC; border-radius: 9999px; padding: 3px 10px; }
-.edu-degree { font: 800 17px/1.3 var(--font-heading); color: #12261A; margin-bottom: 3px; }
-.edu-school { font-size: 14px; font-weight: 600; color: #3D5445; }
-.edu-desc { font-size: 13px; line-height: 1.55; color: #607868; margin-top: 8px; }
-@media (max-width: 560px) {
-  .edu-item:not(:last-child)::before { left: 25px; top: 30px; }
-  .edu-item { gap: 14px; }
-  .edu-badge { flex-basis: 52px; height: 60px; }
-  .edu-badge span { font-size: 14px; }
-  .edu-card { padding: 14px 16px; }
-}

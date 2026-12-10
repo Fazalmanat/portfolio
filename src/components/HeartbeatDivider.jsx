@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import '../styles/sections.css';
 
 // A line that "travels" left to right, with a heartbeat blip in the middle.
-// Loops continuously (via CSS) while the divider is in view.
 export default function HeartbeatDivider() {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
@@ -10,8 +9,7 @@ export default function HeartbeatDivider() {
   useEffect(() => {
     const el = ref.current;
     if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setOn(true); return; }
-    // on while visible, off when it leaves, so it restarts from the left on each entry
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.6 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.6 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
